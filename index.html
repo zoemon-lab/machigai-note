@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<title>マチガイノート｜まちがえた問題を写真でとって、「なぜまちがえたか」（計算ミス・読みまちがい・覚えていない・考え方がわからない…）と「次はこうする」を記録。1日後・1週間後・1か月後に「解き直し」に出てきて、3回続けて正解で卒業。自分のまちがいのクセがグラフでわかる</title>
+<meta name="description" content="記録：教科・単元・問題の写真（自分の答案の写真も）・正しい答えや解き方（写真か文字）・まちがいの種類（計算ミス／問題の読みまちがい／覚えていなかった／考え方がわからなかった／時間が足りなかった／符号・単位・写しまちがい）・なぜまちがえたか・次はこうする。解き直し：1日後→1週間後→1か月後に「今日の解き直し」に出ます。問題だけを見て解き、答えを見て ⭕🔺❌。❌は1日後からやり直し、⭕が3回続くと卒業🎓。テスト前モード：教科・単元をえらんで、卒業していない問題をまとめて解き直し。グラフ：まちがいの種類の割合（教科ごと）と、種類ごとの対策（例：計算ミスが多い→見直しの3ステップ）、単元ごとの数、卒業した数。印刷：マチガイノート（写真つき・A4）。">
+<meta name="theme-color" content="#dc2626">
+<meta property="og:title" content="マチガイノート｜まちがえた問題を写真でとって、「なぜまちがえたか」（計算ミス・読みまちがい・覚えていない・考え方がわからない…）と「次はこうする」を記録。1日後・1週間後・1か月後に「解き直し」に出てきて、3回続けて正解で卒業。自分のまちがいのクセがグラフでわかる">
+<meta property="og:type" content="website">
+<meta property="og:description" content="記録：教科・単元・問題の写真（自分の答案の写真も）・正しい答えや解き方（写真か文字）・まちがいの種類（計算ミス／問題の読みまちがい／覚えていなかった／考え方がわからなかった／時間が足りなかった／符号・単位・写しまちがい）・なぜまちがえたか・次はこうする。解き直し：1日後→1週間後→1か月後に「今日の解き直し」に出ます。問題だけを見て解き、答えを見て ⭕🔺❌。❌は1日後からやり直し、⭕が3回続くと卒業🎓。テスト前モード：教科・単元をえらんで、卒業していない問題をまとめて解き直し。グラフ：まちがいの種類の割合（教科ごと）と、種類ごとの対策（例：計算ミスが多い→見直しの3ステップ）、単元ごとの数、卒業した数。印刷：マチガイノート（写真つき・A4）。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="マチガイノート">
+<style id="pagecss">@page{size:A4 portrait;margin:10mm}</style>
+<style>
+:root{--a:#dc2626}
+:root{
+  --bg:#f4f6f8; --card:#fff; --text:#1f2a30; --muted:#67757d; --line:#e0e6ea; --line2:#bccad2;
+  --a3:color-mix(in srgb,var(--a) 13%,#fff); --a2:color-mix(in srgb,var(--a) 78%,#000);
+  --r:#e0453a; --b:#2f6fd6; --o:#f08a24; --g:#22a06b;
+  --shadow:0 6px 24px rgba(20,40,60,.08); --rad:18px;
+  --font:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans","Zen Maru Gothic","Yu Gothic UI","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1417;--card:#181f23;--text:#e5ecef;--muted:#98a6ad;--line:#2a3439;--line2:#45535a;
+    --a3:color-mix(in srgb,var(--a) 22%,#181f23);--a2:color-mix(in srgb,var(--a) 60%,#fff);--shadow:0 6px 24px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hide{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 14px calc(60px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;cursor:pointer}
+.logo .ic{width:40px;height:40px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;flex:none;font-family:"Hiragino Sans",sans-serif}
+.logo small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
+nav.tabs button{flex:none;padding:9px 15px;border-radius:999px;font-weight:800;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+nav.tabs button.on{background:var(--a);border-color:var(--a);color:#fff}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px;border:1px solid var(--line)}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.card h2 .sub{font-size:12.5px;color:var(--muted);font-weight:700}
+.card h2 .r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:14px 0 6px}
+.muted{color:var(--muted)}.small{font-size:13px}.b{font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lbl{font-weight:800;font-size:13.5px;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:800;background:var(--a3);color:var(--a2);white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.main{background:var(--a);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn.sm{padding:6px 12px;font-size:13.5px}
+.btn.warn{background:var(--r);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:800;border:2px solid var(--line);white-space:nowrap}
+.chip.on{background:var(--a);border-color:var(--a);color:#fff}
+.chip.sm{padding:3px 9px;font-size:12.5px}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap;border:1px solid var(--line)}
+.seg button{padding:6px 11px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--a2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.inp{border:2px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);min-width:0}
+.inp:focus{outline:none;border-color:var(--a)}
+.w100{width:100%}.w4{width:4.5em}.w6{width:6.5em}.w9{width:9.5em}.w12{width:13em}.w16{width:17em}
+input[type=date].inp{width:10.2em;padding:6px 6px}
+input[type=time].inp{width:7em;padding:6px 6px}
+textarea.inp{width:100%;min-height:110px;resize:vertical;line-height:1.6}
+.fld{display:block;margin:0 0 10px}
+.fld>span{display:block;font-weight:800;font-size:13px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.ck{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.ck input{width:18px;height:18px;accent-color:var(--a)}
+.xbtn{width:30px;height:30px;border-radius:50%;color:var(--muted);font-weight:900;flex:none}
+.xbtn:hover{background:#ffe3e7;color:var(--r)}
+.note{background:var(--a3);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+.warnbox{background:#fff3e0;color:#8a4b00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+@media (prefers-color-scheme:dark){.warnbox{background:#3a2a12;color:#ffcf8a}}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.badge.on{background:var(--a3);color:var(--a2);border-color:transparent}
+.tblw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;background:var(--card)}
+.t th,.t td{border:1px solid var(--line);padding:5px 8px;font-size:14px;vertical-align:middle}
+.t th{background:var(--bg);font-size:13px;text-align:left}
+.t td.n,.t th.n{text-align:center}
+.t input.inp{padding:4px 6px;border-radius:8px}
+.empty{padding:28px 10px;text-align:center;color:var(--muted);font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+.stat>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:800}
+footer{margin-top:20px;text-align:center}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+.dlg-h{padding:14px 18px;font-weight:900;font-size:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dlg-b{padding:14px 18px;max-height:70vh;overflow:auto}
+.dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:#1f2a30;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:99;display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+#toast button{color:#9ee7ff;font-weight:900}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  .wrap,dialog,#toast{display:none!important}
+  #print{display:block;color:#000;font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+}
+@media (max-width:560px){.card{padding:14px 12px}.logo{font-size:19px}}
+
+/* ===== このアプリ ===== */
+@media(max-width:820px){.two{grid-template-columns:1fr!important}}
+.it{border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff;margin-bottom:6px;display:flex;gap:10px;cursor:pointer}
+.it img{width:90px;height:70px;object-fit:cover;border-radius:8px;flex:none;background:#f1f5f9}
+.ty{display:inline-block;font-size:11px;border-radius:6px;padding:0 6px;color:#fff;font-weight:700}
+.tys button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;margin:2px;cursor:pointer;font-size:14px}.tys button.on{color:#fff}
+.ph{width:100%;max-height:360px;object-fit:contain;border-radius:10px;background:#f8fafc;border:1px solid var(--line)}
+.rv{max-width:720px;margin:auto;text-align:center}
+.mk button{font-size:24px;padding:10px 22px;margin:4px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"><div class="ic">📕</div><div>マチガイノート<small>まちがい直しと解き直しの記録</small></div></div>
+    <div class="hdr-r" id="hdrR"></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+  <footer class="small muted">データはこの端末（ブラウザ）の中だけに保存され、どこにも送信されません。ときどき「バックアップ」から書き出しを。</footer>
+</div>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<div id="toast"><span id="toastMsg"></span><button id="toastBtn" class="hide"></button></div>
+<script>
+'use strict';
+/* ===== 共通の道具（_app-shell/base.js から入れたもの） ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const pad2=n=>String(n).padStart(2,'0');
+const WD='日月火水木金土';
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const jpD=s=>{if(!s)return '';const d=parseD(s);return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
+let toastT;
+function toast(msg,btn,fn){const t=$('#toast');$('#toastMsg').textContent=msg;const b=$('#toastBtn');
+  if(btn){b.textContent=btn;b.classList.remove('hide');b.onclick=()=>{t.classList.remove('on');fn&&fn()}}else b.classList.add('hide');
+  t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),btn?6000:2200)}
+function download(name,text,type='application/json'){const blob=text instanceof Blob?text:new Blob([text],{type:type+';charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function downloadCSV(name,rows){download(name,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv')}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept||'';
+  i.onchange=()=>{const f=i.files[0];if(!f)return res(null);const r=new FileReader();r.onload=()=>res({name:f.name,text:r.result});r.readAsText(f)};i.click()})}
+/* ダイアログ：html を出して、ボタンの data-v を返す */
+function dialogOpen(title,body,buttons=[['閉じる','ghost','close']],onOpen){
+  return new Promise(res=>{const d=$('#dlg');
+    d.innerHTML=`<div class="dlg-h">${title}</div><div class="dlg-b">${body}</div><div class="dlg-f">${buttons.map(([t,c,v])=>`<button class="btn ${c}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    d.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&b.parentElement.classList.contains('dlg-f')){const bi=[...b.parentElement.children].indexOf(b);const v=buttons[bi]&&buttons[bi][2]!==undefined?buttons[bi][2]:b.dataset.v;const data={};$$('[name]',d).forEach(el=>data[el.name]=el.type==='checkbox'?el.checked:el.value);d.close();res({v,data})}};
+    d.oncancel=()=>res({v:'close',data:{}});
+    d.showModal();onOpen&&onOpen(d)})}
+async function confirmBox(msg,ok='OK',cls='main'){const r=await dialogOpen('確認',`<div style="white-space:pre-wrap;font-weight:700">${esc(msg)}</div>`,[['やめる','ghost','no'],[ok,cls,'yes']]);return r.v==='yes'}
+/* 印刷：#print に html を入れて印刷 */
+function printHTML(html,page='A4 portrait',margin='10mm'){
+  $('#print').innerHTML=html;let st=$('#pagecss');if(!st){st=document.createElement('style');st.id='pagecss';document.head.appendChild(st)}
+  st.textContent=`@page{size:${page};margin:${margin}}`;setTimeout(()=>window.print(),80)}
+/* 名簿の貼り付けを1行1人に（番号・タブ・カンマ区切りでもOK） */
+function parseRoster(text){return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+  const cells=l.split(/\t|,|，/).map(s=>s.trim()).filter(Boolean);let no='',name=cells[0]||'';
+  if(cells.length>=2&&/^\d+$/.test(cells[0])){no=cells[0];name=cells[1]}else{const m=l.match(/^(\d+)[\s.．、:：]+(.+)$/);if(m){no=m[1];name=m[2].trim()}}
+  return {no:no||String(i+1),name}}).filter(r=>r.name)}
+function registerSW(){if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* バックアップ（このアプリのデータだけを書き出し・読みこみ） */
+(function(){const ft=document.querySelector('footer');if(!ft||ft.querySelector('.bk-btn'))return;
+const seg=location.pathname.split('/').filter(s=>s&&!/\.html?$/.test(s));const slug=decodeURIComponent(seg[seg.length-1]||'app');
+const mine=k=>k===slug||k.startsWith(slug+'.')||k.startsWith(slug+'-')||k.startsWith(slug+'_');
+const b=document.createElement('button');b.className='btn sm ghost bk-btn';b.textContent='💾 バックアップ';b.style.marginLeft='6px';ft.appendChild(b);
+b.onclick=async()=>{const keys=Object.keys(localStorage).filter(mine);const r=await dialogOpen('バックアップ',`<p>この端末に保存されている「${esc(document.title.split('｜')[0])}」のデータを、ファイルに書き出したり、書き出したファイルからもどしたりできます。</p><p class="small muted">いま保存されているデータ：${keys.length}件。写真など一部のアプリの画像は入りません。</p>`,[['とじる','ghost',0],['ファイルからもどす','',2],['書き出す','main',1]]);
+ if(r.v===1){const data={};keys.forEach(k=>data[k]=localStorage.getItem(k));const d=new Date();download(`${slug}_バックアップ_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,JSON.stringify({app:slug,at:d.toISOString(),data}))}
+ if(r.v===2){const f=await pickFile('.json,application/json');if(!f)return;let o;try{o=JSON.parse(f.text)}catch(e){toast('読みこめないファイルです');return}if(!o||!o.data||(o.app&&o.app!==slug)){toast('このアプリのバックアップではありません');return}if(!await confirmBox('いまのデータをバックアップの内容に置きかえます。よろしいですか？','もどす'))return;Object.keys(localStorage).filter(mine).forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>{if(mine(k))localStorage.setItem(k,v)});location.reload()}}})();
+
+/* ===== このアプリ ===== */
+const KEY='machigai-note.v1';
+const SJ={国語:'#ef4444',数学:'#2563eb',英語:'#16a34a',理科:'#f59e0b',社会:'#7c3aed',その他:'#64748b'};
+const TY=[['calc','計算ミス','#ef4444','途中式を省かない／最後に「逆算」か「代入」でたしかめる／筆算は線をそろえる'],['read','問題の読みまちがい','#f97316','問われていることに線を引く／「〜でないもの」「すべて」に○／答える形（単位・記号）を先に書く'],['know','覚えていなかった','#eab308','アンキカードなどで毎日少しずつ／声に出して説明できるか確かめる'],['idea','考え方がわからなかった','#8b5cf6','解説を見て「最初の一歩」を書き出す／似た問題を3問／先生や友だちに聞く'],['time','時間が足りなかった','#0ea5e9','わかる問題から先に／1問にかける時間を決める／時間をはかって練習'],['slip','符号・単位・写しまちがい','#64748b','マイナス・単位に○をつける／答えを書いたら問題文と見比べる']];
+const TYM=Object.fromEntries(TY.map(t=>[t[0],t]));
+const STEPS=[1,7,30];
+function defaults(){return {v:1,tab:'today',items:[],cur:null,fsj:'',funit:''}}
+let S=defaults();try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1)S={...defaults(),...j}}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+let DB=null;function idb(){return DB||(DB=new Promise((res,rej)=>{const r=indexedDB.open('machigai-note-img',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+async function imgPut(id,b){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('img','readwrite');t.objectStore('img').put(b,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function imgGet(id){const d=await idb();return new Promise(res=>{const r=d.transaction('img').objectStore('img').get(id);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}
+async function imgDel(id){const d=await idb();d.transaction('img','readwrite').objectStore('img').delete(id)}
+const URLS={};async function fillImgs(){for(const el of document.querySelectorAll('img[data-img]')){const id=el.dataset.img;if(!URLS[id]){const b=await imgGet(id);if(b)URLS[id]=URL.createObjectURL(b)}if(URLS[id])el.src=URLS[id]}}
+function shrink(file,max=1400){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>res(b),'image/jpeg',.82)};im.onerror=rej;im.src=URL.createObjectURL(file)})}
+const today=()=>ymd(new Date());const addD=(d,k)=>{const x=parseD(d);x.setDate(x.getDate()+k);return ymd(x)};
+const I=()=>S.items.find(x=>x.id===S.cur);
+const grad=it=>it.streak>=3;
+const due=()=>S.items.filter(it=>!grad(it)&&it.next<=today()).sort((a,b)=>a.next<b.next?-1:1);
+function vToday(){const D=due();$('#main').innerHTML=`<div class="card"><div class="row"><h2 style="margin:0">今日の解き直し（${D.length}）</h2><span class="sep"></span>${D.length?'<button class="btn main" data-act="startDue">▶ 解き直しを始める</button>':''}<button class="btn" data-tab="new">＋ まちがいを記録</button></div>${D.length?'':'<p class="muted">今日の解き直しはありません 🎉</p>'}${D.map(itHTML).join('')}</div><div class="card"><h3 style="margin-top:0">テスト前モード</h3><div class="row"><select class="inp" id="tsj" style="width:auto"><option value="">教科</option>${Object.keys(SJ).map(s=>`<option>${s}</option>`).join('')}</select><select class="inp" id="tun" style="width:auto"><option value="">すべての単元</option>${[...new Set(S.items.map(i=>i.unit).filter(Boolean))].map(u=>`<option>${esc(u)}</option>`).join('')}</select><button class="btn" data-act="startTest">卒業していない問題をぜんぶ解き直す</button></div></div>${S.items.length?'':'<button class="btn ghost" data-act="demo">例を入れる</button>'}`;fillImgs()}
+function itHTML(it){const t=TYM[it.ty];return `<div class="it" data-open="${it.id}">${it.qimg?`<img data-img="${it.qimg}">`:`<div style="width:90px;height:70px;border-radius:8px;background:#fef2f2;display:flex;align-items:center;justify-content:center;font-size:11px;color:#991b1b;flex:none;padding:4px;overflow:hidden">${esc((it.q||'').slice(0,30))}</div>`}<div style="flex:1;min-width:0"><div class="row" style="gap:6px"><span class="ty" style="background:${SJ[it.s]}">${it.s}</span>${t?`<span class="ty" style="background:${t[2]}">${t[1]}</span>`:''}<b>${esc(it.unit||'')}</b></div><div class="small" style="margin-top:3px">${esc((it.why||it.q||'').slice(0,50))}</div><div class="small muted">${jpD(it.d)}・${grad(it)?'🎓 卒業':`次の解き直し ${jpD(it.next)}・${'⭕'.repeat(it.streak)}${'○'.repeat(3-it.streak)}`}</div></div></div>`}
+function vList(){const L=S.items.filter(i=>(!S.fsj||i.s===S.fsj)).sort((a,b)=>a.d<b.d?1:-1);$('#main').innerHTML=`<div class="card"><div class="row"><select class="inp" id="fsj" style="width:auto"><option value="">全教科</option>${Object.keys(SJ).map(s=>`<option ${S.fsj===s?'selected':''}>${s}</option>`).join('')}</select><span class="small muted">${L.length}問・卒業 ${L.filter(grad).length}</span><span class="sep"></span><button class="btn" data-act="printN">マチガイノートを印刷</button></div></div>${L.map(itHTML).join('')}`;fillImgs()}
+let DR=null;
+function vEdit(){const it=DR;$('#main').innerHTML=`<div class="two" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px"><div class="card"><div class="row"><button class="btn sm ghost" data-tab="${S.items.includes(it)?'list':'today'}">◀</button><input class="inp" type="date" data-f="d" value="${it.d}" style="width:auto"><select class="inp" data-f="s" style="width:auto">${Object.keys(SJ).map(s=>`<option ${it.s===s?'selected':''}>${s}</option>`).join('')}</select><input class="inp" data-f="unit" value="${esc(it.unit||'')}" list="units" placeholder="単元（例：一次関数）" style="flex:1"><datalist id="units">${[...new Set(S.items.map(i=>i.unit).filter(Boolean))].map(u=>`<option>${esc(u)}</option>`).join('')}</datalist></div>
+ <h4>問題</h4>${it.qimg?`<img class="ph" data-img="${it.qimg}">`:''}<div class="row"><button class="btn sm" data-ph="qimg">📷 問題の写真</button>${it.qimg?'<button class="btn sm ghost" data-phdel="qimg">はずす</button>':''}</div><textarea class="inp w100" data-f="q" rows="2" placeholder="（写真がなければ問題を書く）" style="margin-top:4px">${esc(it.q||'')}</textarea>
+ <h4>自分の答え</h4>${it.myimg?`<img class="ph" data-img="${it.myimg}">`:''}<div class="row"><button class="btn sm" data-ph="myimg">📷 自分の答案</button>${it.myimg?'<button class="btn sm ghost" data-phdel="myimg">はずす</button>':''}</div><input class="inp w100" data-f="my" value="${esc(it.my||'')}" placeholder="自分の答え" style="margin-top:4px"></div>
+ <div class="card"><h4 style="margin-top:0">正しい答え・解き方</h4>${it.aimg?`<img class="ph" data-img="${it.aimg}">`:''}<div class="row"><button class="btn sm" data-ph="aimg">📷 解答・解説</button>${it.aimg?'<button class="btn sm ghost" data-phdel="aimg">はずす</button>':''}</div><textarea class="inp w100" data-f="a" rows="3" style="margin-top:4px">${esc(it.a||'')}</textarea>
+ <h4>まちがいの種類</h4><div class="tys">${TY.map(([k,n,c])=>`<button class="${it.ty===k?'on':''}" data-ty="${k}" style="${it.ty===k?`background:${c};border-color:${c}`:''}">${n}</button>`).join('')}</div>${it.ty?`<p class="small" style="background:#fef3c7;padding:4px 8px;border-radius:8px">💡 ${TYM[it.ty][3]}</p>`:''}<div class="fld"><b class="small">なぜまちがえた？</b><textarea class="inp w100" data-f="why" rows="2">${esc(it.why||'')}</textarea></div><div class="fld"><b class="small">次はこうする</b><textarea class="inp w100" data-f="next2" rows="2">${esc(it.next2||'')}</textarea></div><div class="row"><button class="btn main" data-act="saveIt" style="font-size:17px">${S.items.includes(it)?'保存':'記録する'}</button><span class="sep"></span>${S.items.includes(it)?'<button class="btn" data-act="solo">これを解き直す</button><button class="btn ghost sm" data-act="delIt">削除</button>':''}</div>${it.log&&it.log.length?`<div class="small muted" style="margin-top:6px">解き直し：${it.log.map(l=>`${jpD(l.d)}${['❌','🔺','⭕'][l.r]}`).join(' ')}</div>`:''}</div></div>`;fillImgs()}
+let RV=null;
+function startRv(list,label){if(!list.length){toast('解き直す問題がありません');return}RV={list,i:0,show:false,label,res:[]};S.tab='rv';render()}
+function vRv(){const it=RV.list[RV.i];if(!it){return vRvEnd()}$('#main').innerHTML=`<div class="rv card"><div class="row"><b>${esc(RV.label)} ${RV.i+1}/${RV.list.length}</b><span class="sep"></span><span class="ty" style="background:${SJ[it.s]}">${it.s}</span> <b>${esc(it.unit||'')}</b><button class="btn sm ghost" data-act="quitRv">やめる</button></div>${it.qimg?`<img class="ph" data-img="${it.qimg}" style="margin-top:8px">`:''}${it.q?`<div style="font-size:20px;margin:10px 0;white-space:pre-wrap">${esc(it.q)}</div>`:''}<p class="small muted">ノートに解いてから答えを見よう。前は「${esc(TYM[it.ty]?.[1]||'')}」でまちがえた問題です${it.next2?`（次はこうする：${esc(it.next2)}）`:''}</p>${RV.show?`<div style="text-align:left;background:#f0fdf4;border-radius:12px;padding:10px;margin-top:8px"><b>答え・解き方</b>${it.aimg?`<img class="ph" data-img="${it.aimg}" style="margin-top:6px">`:''}<div style="white-space:pre-wrap;font-size:17px">${esc(it.a||'')}</div></div><div class="mk" style="margin-top:10px"><button data-rv="2">⭕ できた</button><button data-rv="1">🔺 おしい</button><button data-rv="0">❌ できない</button></div>`:`<button class="btn main" data-act="showA" style="font-size:20px;padding:12px 30px;margin-top:8px">答えを見る</button>`}</div>`;fillImgs()}
+function vRvEnd(){const r=RV.res;$('#main').innerHTML=`<div class="rv card"><div style="font-size:46px">📕</div><h2>解き直しおわり</h2><p style="font-size:20px">⭕${r.filter(x=>x===2).length}　🔺${r.filter(x=>x===1).length}　❌${r.filter(x=>x===0).length}</p>${RV.grad?`<p>🎓 ${RV.grad}問が卒業しました！</p>`:''}<button class="btn main" data-tab="today">もどる</button></div>`}
+function rate(r){const it=RV.list[RV.i];const td=today();it.log=it.log||[];it.log.push({d:td,r});if(r===2){it.streak=(it.streak||0)+1;if(grad(it))RV.grad=(RV.grad||0)+1;else it.next=addD(td,STEPS[Math.min(it.streak,STEPS.length-1)])}else if(r===1){it.next=addD(td,3)}else{it.streak=0;it.next=addD(td,1)}RV.res.push(r);RV.i++;RV.show=false;save();vRv()}
+function vGraph(){const sj=S.fsj;const L=S.items.filter(i=>!sj||i.s===sj);const cnt=TY.map(t=>[t,L.filter(i=>i.ty===t[0]).length]).filter(x=>x[1]);const tot=cnt.reduce((a,x)=>a+x[1],0)||1;let acc=0;const pie=cnt.map(([t,n])=>{const a0=acc/tot*Math.PI*2,a1=(acc+n)/tot*Math.PI*2;acc+=n;const P=a=>[80+70*Math.sin(a),80-70*Math.cos(a)];return n===tot?`<circle cx="80" cy="80" r="70" fill="${t[2]}"/>`:`<path d="M80 80L${P(a0)}A70 70 0 ${a1-a0>Math.PI?1:0} 1 ${P(a1)}Z" fill="${t[2]}"/>`}).join('');const top=cnt.slice().sort((a,b)=>b[1]-a[1])[0];
+ const units={};L.forEach(i=>{const k=i.s+'｜'+(i.unit||'（単元なし）');units[k]=units[k]||{n:0,g:0};units[k].n++;if(grad(i))units[k].g++});const ue=Object.entries(units).sort((a,b)=>b[1].n-a[1].n).slice(0,12);const mx=Math.max(1,...ue.map(u=>u[1].n));
+ $('#main').innerHTML=`<div class="card"><div class="row"><select class="inp" id="fsj" style="width:auto"><option value="">全教科</option>${Object.keys(SJ).map(s=>`<option ${S.fsj===s?'selected':''}>${s}</option>`).join('')}</select><span>${L.length}問・卒業 ${L.filter(grad).length}・解き直し ${L.reduce((a,i)=>a+(i.log||[]).length,0)}回</span></div></div><div class="two" style="display:grid;grid-template-columns:1fr 1.2fr;gap:14px"><div class="card"><h3 style="margin-top:0">まちがいのクセ</h3><div class="row" style="align-items:flex-start"><svg viewBox="0 0 160 160" style="width:150px">${pie||'<circle cx="80" cy="80" r="70" fill="#f1f5f9"/>'}</svg><div class="small">${cnt.map(([t,n])=>`<div><span style="color:${t[2]}">■</span> ${t[1]} ${n}（${Math.round(n/tot*100)}%）</div>`).join('')}</div></div>${top?`<div style="background:#fef3c7;border-radius:10px;padding:8px;margin-top:8px"><b>いちばん多いのは「${top[0][1]}」</b><div class="small" style="margin-top:4px">対策：${top[0][3]}</div></div>`:''}</div><div class="card"><h3 style="margin-top:0">単元ごと</h3>${ue.map(([k,v])=>`<div class="row" style="margin:3px 0"><span style="width:150px;font-size:13px">${esc(k)}</span><div style="flex:1;height:14px;background:#f1f5f9;border-radius:7px;overflow:hidden;display:flex"><div style="width:${v.g/mx*100}%;background:#16a34a"></div><div style="width:${(v.n-v.g)/mx*100}%;background:#fca5a5"></div></div><span class="small" style="width:40px;text-align:right">${v.n}</span></div>`).join('')||'<p class="muted small">まだありません</p>'}<div class="small muted">緑＝卒業、赤＝まだ</div></div></div>`}
+function render(){$('#tabs').innerHTML=S.tab==='rv'?'':[['today','今日'],['list','ぜんぶ'],['graph','クセ']].map(([k,n])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${n}</button>`).join('');if(S.tab==='new'){DR={id:uid(),d:today(),s:S.fsj||'数学',unit:'',q:'',my:'',a:'',ty:'',why:'',next2:'',qimg:null,myimg:null,aimg:null,streak:0,next:addD(today(),1),log:[]};S.tab='edit'}({today:vToday,list:vList,graph:vGraph,edit:vEdit,rv:vRv})[S.tab]()}
+const ACT={async saveIt(){if(!DR.qimg&&!DR.q.trim()){toast('問題の写真か文を入れてください');return}if(!DR.ty){toast('まちがいの種類をえらんでください');return}if(!S.items.includes(DR))S.items.push(DR);save();toast('記録しました。明日の解き直しに出ます');S.tab='today';render()},
+ async delIt(){if(!await confirmBox('この問題を消しますか？','消す','danger'))return;['qimg','myimg','aimg'].forEach(k=>DR[k]&&imgDel(DR[k]));S.items=S.items.filter(x=>x!==DR);save();S.tab='list';render()},
+ solo(){startRv([DR],'解き直し')},startDue(){startRv(due(),'今日の解き直し')},startTest(){const s=$('#tsj').value,u=$('#tun').value;startRv(S.items.filter(i=>!grad(i)&&(!s||i.s===s)&&(!u||i.unit===u)),'テスト前')},
+ showA(){RV.show=true;vRv()},quitRv(){RV=null;S.tab='today';render()},
+ async printN(){const L=S.items.filter(i=>!S.fsj||i.s===S.fsj).sort((a,b)=>a.d<b.d?-1:1);const du=async id=>{if(!id)return '';const b=await imgGet(id);return b?await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)}):''};let h='';for(const it of L){const q=await du(it.qimg),a=await du(it.aimg);h+=`<div style="break-inside:avoid;border:1px solid #fecaca;border-radius:3mm;padding:3mm;margin-bottom:4mm"><div style="font-size:9pt;color:#64748b">${jpD(it.d)}・${esc(it.s)}・${esc(it.unit||'')}・<b style="color:${TYM[it.ty]?.[2]}">${esc(TYM[it.ty]?.[1]||'')}</b> ${grad(it)?'🎓':''}</div><div style="display:flex;gap:4mm;margin-top:2mm"><div style="flex:1">${q?`<img src="${q}" style="max-width:100%;max-height:60mm">`:''}<div style="white-space:pre-wrap">${esc(it.q||'')}</div>${it.my?`<div style="color:#dc2626">自分の答え：${esc(it.my)}</div>`:''}</div><div style="flex:1">${a?`<img src="${a}" style="max-width:100%;max-height:60mm">`:''}<div style="white-space:pre-wrap">${esc(it.a||'')}</div></div></div><div style="font-size:10pt;margin-top:2mm">なぜ：${esc(it.why||'')}　／　次は：${esc(it.next2||'')}</div></div>`}printHTML(`<h2>マチガイノート${S.fsj?'（'+S.fsj+'）':''}</h2>`+h,'A4 portrait','10mm')},
+ demo(){const td=today();const L=[['数学','正負の数','−3²−(−2)³','1','−1',"calc",'−3² を 9 にしてしまった','−3² は −(3×3)。かっこの有無に○'],['数学','一次方程式','0.2x−0.5=0.3x+1','x=15','x=−15','slip','移項で符号をかえ忘れ','移項したら符号に✓'],['英語','三単現','He (play) tennis every day.','play','plays','know','三単現のsを忘れた','主語がHe/She/1人の人ならsを確認'],['理科','光合成','光合成でできる気体は？','二酸化炭素','酸素','read','「できる」を「使う」と読みちがえた','問われていることに線'],['社会','鎌倉時代','御恩と奉公を説明しなさい','','将軍が領地を守り与える（御恩）、御家人が戦いに参加（奉公）','idea','説明のしかたがわからなかった','「だれが・だれに・何を」で書く'],['数学','一次関数','傾き2で点(1,5)を通る直線','y=2x+5','y=2x+3','idea','切片の求め方がわからない','点を代入してbを求める'],['数学','正負の数','(−4)×(−5)÷(−2)','10','−10','calc','負の数の個数を数えなかった','負が奇数個ならマイナス']];S.items=L.map(([s,unit,q,my,a,ty,why,n2],i)=>({id:uid(),d:addD(td,-(10-i)),s,unit,q,my,a,ty,why,next2:n2,qimg:null,myimg:null,aimg:null,streak:i===0?3:i%3,next:i<4?addD(td,-(i%2)):addD(td,i),log:i===0?[{d:addD(td,-9),r:2},{d:addD(td,-3),r:2},{d:addD(td,-1),r:2}]:[]}));save();render()}};
+document.addEventListener('click',async e=>{const t=e.target;let el;if(el=t.closest('[data-tab]')){S.tab=el.dataset.tab;save();render();return}if(el=t.closest('[data-open]')){DR=S.items.find(x=>x.id===el.dataset.open);S.tab='edit';render();return}if(el=t.closest('[data-ty]')){DR.ty=el.dataset.ty;vEdit();return}if(el=t.closest('[data-rv]')){rate(+el.dataset.rv);return}
+ if(el=t.closest('[data-ph]')){const k=el.dataset.ph;const f=await new Promise(r=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>r(i.files[0]);i.click()});if(!f)return;if(DR[k])imgDel(DR[k]);DR[k]='i'+uid();await imgPut(DR[k],await shrink(f));if(S.items.includes(DR))save();vEdit();return}
+ if(el=t.closest('[data-phdel]')){const k=el.dataset.phdel;imgDel(DR[k]);DR[k]=null;if(S.items.includes(DR))save();vEdit();return}if(el=t.closest('[data-act]'))ACT[el.dataset.act]?.()});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.f&&DR){DR[t.dataset.f]=t.value;if(S.items.includes(DR))save()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.f&&DR){DR[t.dataset.f]=t.value;if(S.items.includes(DR))save()}if(t.id==='fsj'){S.fsj=t.value;save();render()}});
+if(['rv','edit','new'].includes(S.tab))S.tab='today';render();registerSW();
+</script>
+<script>/*ZM ぞえもんのマーク*/(function(){if(document.querySelector('.zm-badge,.zm-foot'))return;const I='data:image/webp;base64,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';const st=document.createElement('style');st.textContent='.zm-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 2px;border:1px solid #e7e5e4;border-radius:999px;background:#fff;color:#57534e;font-size:12px;font-weight:700;white-space:nowrap;line-height:1}.zm-badge img{width:28px;height:28px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-foot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#78716c}.zm-foot img{width:22px;height:22px;border-radius:50%;border:1px solid #d6d3d1;display:block}@media print{.zm-badge,.zm-foot{display:none!important}}';document.head.appendChild(st);const h=document.querySelector('header.top');if(h){const b=document.createElement('span');b.className='zm-badge';b.title='ぞえもんの先生アプリ';b.innerHTML='<img src="'+I+'" alt="ぞえもん">ぞえもん';h.appendChild(b)}const f=document.querySelector('footer');if(f){const d=document.createElement('div');d.className='zm-foot';d.innerHTML='<img src="'+I+'" alt=""><span>ぞえもんの先生アプリ　© 2026 zoemon-lab</span>';f.appendChild(d)}})();/*/ZM*/</script>
+</body>
+</html>

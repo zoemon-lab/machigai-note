@@ -1,0 +1,27 @@
+{
+  "name": "マチガイノート｜まちがい直しと解き直しの記録",
+  "short_name": "マチガイノート",
+  "description": "記録：教科・単元・問題の写真（自分の答案の写真も）・正しい答えや解き方（写真か文字）・まちがいの種類（計算ミス／問題の読みまちがい／覚えていなかった／考え方がわからなかった／時間が足りなかった／符号・単位・写しまちがい）・なぜまちがえたか・",
+  "id": "/machigai-note/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#dc2626",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
